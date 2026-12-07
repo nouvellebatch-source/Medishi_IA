@@ -17,7 +17,7 @@ services:
       PORT: 8000
     volumes:
       - type: bind
-        source: ${SUPABASE_CA_HOST_PATH:?Configure la ruta de la CA en el servidor}
+        source: /data/coolify/medishi/supabase-ca.pem
         target: /run/secrets/supabase-ca.pem
         read_only: true
         bind:
