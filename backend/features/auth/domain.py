@@ -1,0 +1,6 @@
+from typing import Protocol
+
+
+class SmsVerification(Protocol):
+    async def start(self, phone: str) -> None: ...
+    async def check(self, phone: str, code: str) -> bool: ...

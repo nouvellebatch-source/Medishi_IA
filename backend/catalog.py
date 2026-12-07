@@ -1,0 +1,36 @@
+"""Catálogo sintético para el entorno de pruebas."""
+
+# Especialidades y subespecialidades de consulta externa. Los nombres de
+# profesionales se inventaron para el MVP y no representan a la IPS.
+CATALOG = (
+    ('pediatria', 'Pediatría', 'Dra. Valeria Ríos'),
+    ('medicina-familiar', 'Medicina familiar', 'Dr. Mateo Salcedo'),
+    ('medicina-interna', 'Medicina interna', 'Dra. Nora Castaño'),
+    ('cardiologia', 'Cardiología', 'Dr. Tomás Buenaventura'),
+    ('dermatologia', 'Dermatología', 'Dra. Camila Prado'),
+    ('ginecobstetricia', 'Ginecología y obstetricia', 'Dra. Inés Valdivieso'),
+    ('ortopedia', 'Ortopedia y traumatología', 'Dr. Nicolás Rivero'),
+    ('neurologia', 'Neurología', 'Dra. Elisa Manrique'),
+    ('oftalmologia', 'Oftalmología', 'Dr. Julián Miralba'),
+    ('otorrinolaringologia', 'Otorrinolaringología', 'Dra. Paola Serrano'),
+    ('urologia', 'Urología', 'Dr. Rubén Cardona'),
+    ('gastroenterologia', 'Gastroenterología', 'Dra. Silvia Morante'),
+    ('neumologia', 'Neumología', 'Dr. Daniel Montiel'),
+    ('endocrinologia', 'Endocrinología', 'Dra. Isabel Robledo'),
+    ('nefrologia', 'Nefrología', 'Dr. Felipe Ortigal'),
+    ('reumatologia', 'Reumatología', 'Dra. Emilia Barrera'),
+    ('hematologia', 'Hematología', 'Dr. Samuel Rivera'),
+    ('infectologia', 'Infectología', 'Dra. Alicia Henao'),
+    ('oncologia', 'Oncología clínica', 'Dr. Gabriel Morelos'),
+    ('cirugia-general', 'Cirugía general', 'Dra. Laura Bretón'),
+    ('cirugia-pediatrica', 'Cirugía pediátrica', 'Dr. Andrés Farallón'),
+    ('cirugia-vascular', 'Cirugía vascular', 'Dra. Sara Leiva'),
+    ('neurocirugia', 'Neurocirugía', 'Dr. Héctor Arboleda'),
+    ('fisiatria', 'Medicina física y rehabilitación', 'Dra. Lucía Palomares'),
+    ('dolor', 'Dolor y cuidado paliativo', 'Dr. Miguel Lunera'),
+    ('coloproctologia', 'Coloproctología', 'Dra. Irene Linares'),
+    ('genetica', 'Genética médica', 'Dr. Alberto Sandoval'),
+    ('cardiologia-pediatrica', 'Cardiología pediátrica', 'Dra. Gabriela Durán'),
+    ('neumologia-pediatrica', 'Neumología pediátrica', 'Dr. Bruno Alcázar'),
+    ('endocrinologia-pediatrica', 'Endocrinología pediátrica', 'Dra. Renata Cifuentes'),
+)

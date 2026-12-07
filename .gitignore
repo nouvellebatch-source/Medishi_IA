@@ -1,0 +1,15 @@
+.env
+.venv/
+websocket/node_modules/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.pem
+*.key
+*.db
+build/
+.dart_tool/
+.flutter-plugins*
+app/android/local.properties
+app/ios/Flutter/Generated.xcconfig
+app/ios/Flutter/flutter_export_environment.sh

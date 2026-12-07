@@ -1,0 +1,51 @@
+services:
+  api:
+    build: .
+    environment:
+      APP_ENV: production
+      DATABASE_URL: ${DATABASE_URL:?Configure la URL de PostgreSQL}
+      POSTGRES_POOL_MODE: ${POSTGRES_POOL_MODE:-session}
+      JWT_SECRET: ${JWT_SECRET:?Configure el secreto JWT}
+      GOOGLE_WEB_CLIENT_ID: ${GOOGLE_WEB_CLIENT_ID:?Configure Google}
+      ORIENTATION_CONSENT_VERSION: ${ORIENTATION_CONSENT_VERSION:-}
+      SMS_PROVIDER: disabled
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
+      ELEVENLABS_AGENT_ID: ${ELEVENLABS_AGENT_ID:-}
+      ELEVENLABS_WEBHOOK_SECRET: ${ELEVENLABS_WEBHOOK_SECRET:-}
+      PORT: 8000
+    volumes:
+      - type: bind
+        source: ${SUPABASE_CA_HOST_PATH:?Configure la ruta de la CA en el servidor}
+        target: /run/secrets/supabase-ca.pem
+        read_only: true
+        bind:
+          create_host_path: false
+    expose:
+      - "8000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+  voice:
+    build:
+      context: ./websocket
+    environment:
+      MEDISHI_API_ORIGIN: http://api:8000
+      HOST: 0.0.0.0
+      PORT: 8010
+    expose:
+      - "8010"
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8010/health/live').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
